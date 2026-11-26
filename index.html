@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f2428">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CasaVera">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Eng. Shady CasaVera</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1f2428;--card:#2a3036;--card2:#333a41;--line:#434b53;--tx:#f1ede4;--mut:#a9b0b6;--gold:#c2a15f;--in:#9fcf9a;--out:#e69a85;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Readex Pro","Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:110px;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:2px solid var(--gold);padding:12px 16px 0}
+h1{margin:0 0 8px;font-size:21px;font-weight:700;color:var(--gold);white-space:normal;overflow:visible;direction:ltr;text-align:right;letter-spacing:.2px}
+nav{display:flex;gap:4px}
+nav button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-size:15px;padding:10px 4px;border-bottom:3px solid transparent;margin-bottom:-2px}
+nav button.on{color:var(--tx);border-color:var(--gold);font-weight:600}
+main{padding:14px 14px 0;max-width:720px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:16px;overflow:hidden}
+.ph{padding:14px 14px 10px;border-bottom:1px solid var(--line)}
+.ph h2{margin:0 0 10px;font-size:19px;white-space:normal;word-break:break-word}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sum div{background:var(--bg);border-radius:6px;padding:6px 8px;text-align:center}
+.sum small{display:block;color:var(--mut);font-size:12px}
+.sum b{font-size:16px;direction:ltr;display:block}
+.in{color:var(--in)}.out{color:var(--out)}
+.acts{display:flex;gap:8px;padding:10px 14px}
+.btn{background:var(--gold);color:#1f2428;border:0;border-radius:8px;font:inherit;font-weight:600;padding:9px 14px;font-size:15px}
+.btn.g{background:none;color:var(--gold);border:1px solid var(--gold)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.row input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);flex:none}
+.m{flex:1;min-width:0}.m b{display:block;font-weight:600;word-break:break-word;white-space:normal}
+.m small{display:block;color:var(--mut);font-size:13px;word-break:break-word;white-space:normal}
+.a{font-weight:700;direction:ltr;white-space:nowrap}
+.ic{background:none;border:0;color:var(--mut);font-size:18px;padding:6px}
+.empty{padding:22px;text-align:center;color:var(--mut)}
+.top{display:flex;gap:8px;margin-bottom:14px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:11px;font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.fab{position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:15;width:60px;height:60px;border-radius:50%;border:0;background:var(--gold);color:#1f2428;font-size:32px;box-shadow:0 4px 14px #0007}
+.bar{position:fixed;inset:auto 0 0 0;z-index:25;background:var(--card2);border-top:2px solid var(--gold);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:none;align-items:center;gap:10px}
+.bar.on{display:flex}.bar div{flex:1;font-size:14px}.bar b{font-size:20px;color:var(--gold);direction:ltr;display:inline-block}
+.sheet{position:fixed;inset:0;z-index:40;background:#000a;display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sh{background:var(--card);width:100%;max-width:720px;margin:auto;max-height:94%;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.sh h3{margin:0 0 10px;color:var(--gold)}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.seg{display:flex;gap:6px}.seg label{flex:1;margin:0;text-align:center;border:1px solid var(--line);border-radius:8px;padding:9px;color:var(--tx);font-size:15px}
+.seg input{display:none}.seg input:checked+span{color:var(--gold);font-weight:700}
+.seg label:has(input:checked){border-color:var(--gold);background:var(--bg)}
+.sm{display:flex;gap:8px;margin-top:8px}.sm .btn{flex:1}
+.hid{display:none}
+.wk{padding:6px 14px 10px;color:var(--mut);font-size:14px}.wk div{display:flex;justify-content:space-between;gap:8px}
+.acts{flex-wrap:wrap}
+.comp{display:flex;align-items:flex-end;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:26px;padding:6px 10px 6px 6px}
+.comp textarea{border:0;background:none;resize:none;max-height:120px;padding:10px 8px}
+.comp textarea:focus{outline:none}
+.rb{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--card2);color:var(--tx);font-size:20px}
+.rb.go{background:var(--gold);color:#1f2428}
+.rb.rec{background:var(--out);color:#1f2428}
+.mst{color:var(--gold);font-size:13px;min-height:18px;margin-top:6px}
+.gal{display:flex;gap:8px;overflow-x:auto;padding:10px 14px}
+.gal img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex:none}
+.vw{position:fixed;inset:0;z-index:60;background:#000e;display:none;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.vw.on{display:flex}.vw img{flex:1;min-height:0;object-fit:contain;width:100%}
+.vb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px;background:var(--card)}.vb span{flex:1 1 100%;font-size:14px}
+</style>
+</head>
+<body>
+<header><h1>Eng. Shady CasaVera</h1>
+<nav><button data-v="p" class="on">المشاريع</button><button data-v="w">الصنايعية</button><button data-v="l">السجل</button></nav></header>
+<main id="main"></main>
+<button class="fab" aria-label="إضافة حركة" onclick="openSheet()">+</button>
+<div class="bar" id="bar"><div id="bt"></div><button class="btn" onclick="exSel()">Excel</button><button class="btn g" onclick="S.clear();R()">إلغاء</button></div>
+<div class="sheet" id="sheet"><div class="sh" id="sh"></div></div>
+<div class="vw" id="viewer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+var KEY="casavera_v1",D={tx:[],projs:[]},S=new Set(),view="p",q="",edit=null,preProj=null;
+try{var s=localStorage.getItem(KEY);if(s)D=JSON.parse(s)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function nd(s){return String(s).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776}).replace(/٫/g,".").replace(/٬/g,",")}
+function norm(s){return nd(s).replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[\u064B-\u0652]/g,"").toLowerCase().trim()}
+function f(n){return Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2})}
+
+/* ---------- smart parser ---------- */
+var KEYW=["شقه","فيلا","مشروع","عماره","محل","دور","برج","وحده","مكتب"];
+var INW=["دفعه","تحويل","حول","حولت","استلمنا","قبضنا","مقدم","وارد","العميل","عميل","تحويلات","دفعات"];
+var VERB=["اخد","اخذ","خد","استلم","استلمت","قبض","دفع","دفعت","اتدفع","مبلغ","جنيه","جنيها","جم","ج","من","على","عشان","في","و","ب","ل","له","لل","مصنعيه","مصنعيته","خامات","خامه"];
+var TRADE=["محاره","دهان","دهانات","نقاشه","نقاش","نجار","نجاره","سباك","سباكه","كهربا","كهرباء","كهربائي","رخام","سيراميك","بلاط","جبس","بياض","تاسيس","تشطيب","حداد","المونيتال","الوميتال","زجاج","ارضيات","تركيب","لياسه","معجون","عزل","ابواب","شبابيك","تكييف","نقل","عماله"];
+var MAT=["خامات","خامه","اسمنت","رمل","زلط","طوب","حديد","مواسير","كابلات","سلك","دهانات خامه","جير","جبس خام","بويه","سيراميك","بلاط","رخام","معجون"];
+var SEP=/[,;\n]|\.{2,}|\s[-–—]+\s|\s\.\s/;
+function inL(a,w){return a.indexOf(norm(w).replace(/^ال(?=....)/,""))>-1||a.indexOf(norm(w))>-1}
+function nk(w){return norm(w).replace(/^ال/,"")}
+function toks(s){return norm(s).split(/\s+/).map(function(w){return w.replace(/^ال/,"")}).filter(function(w){return w&&KEYW.indexOf(w)<0})}
+function findProj(name){var t=toks(name||"");if(!t.length)return null;for(var i=0;i<D.projs.length;i++){var u=toks(D.projs[i]);if(u.length&&(t.every(function(w){return u.indexOf(w)>-1})||u.every(function(w){return t.indexOf(w)>-1})))return D.projs[i]}return null}
+function stop(w){var n=norm(w);return /^\d/.test(n)||INW.indexOf(n)>-1||VERB.indexOf(n)>-1||TRADE.indexOf(n)>-1||TRADE.indexOf(nk(w))>-1||MAT.indexOf(n)>-1}
+function parse(text){
+  var t=nd(text).replace(/،/g,",").replace(/(\d),(\d{3})/g,"$1$2"),amt=0;
+  var m=t.match(/(\d+(?:\.\d+)?)\s*(الف|ألف|k)?/i);
+  if(m){amt=parseFloat(m[1])*(m[2]?1000:1);t=t.replace(m[0]," ")}
+  var o={type:"out",proj:"",who:"",amount:amt||"",cat:"مصنعية",desc:""},who=[],desc=[],mat=false,segs=t.split(SEP);
+  segs.forEach(function(seg){
+    var w=seg.split(/\s+/).filter(Boolean);if(!w.length)return;
+    var ki=-1;w.forEach(function(x,i){if(ki<0&&KEYW.indexOf(norm(x))>-1)ki=i});
+    var rest=w;
+    if(ki>-1&&!o.proj){
+      var j=ki+1;while(j<w.length&&j-ki<4&&!stop(w[j]))j++;
+      var n=j-ki,use=0;
+      for(var k=n;k>=1;k--){if(findProj(w.slice(ki,ki+k).join(" "))){use=k;break}}
+      if(!use)use=n;
+      o.proj=w.slice(ki,ki+use).join(" ");
+      rest=w.slice(0,ki).concat(w.slice(ki+use));
+    }else if(!o.proj&&findProj(seg)&&w.length<4){o.proj=seg.trim();rest=[]}
+    rest.forEach(function(x){
+      var n=norm(x);
+      if(INW.indexOf(n)>-1){o.type="in";return}
+      if(n==="خامات"||n==="خامه"){mat=true;return}
+      if(VERB.indexOf(n)>-1)return;
+      if(MAT.indexOf(n)>-1){mat=true;desc.push(x);return}
+      if(TRADE.indexOf(n)>-1||TRADE.indexOf(nk(x))>-1){desc.push(x);return}
+      who.push(x)
+    })
+  });
+  if(mat)o.cat="خامات";
+  o.who=who.join(" ");o.desc=desc.join(" ");
+  return o}
+
+/* ---------- data helpers ---------- */
+function cn(t){return t.cat==="أخرى"?(t.other||"أخرى"):t.cat}
+function tot(a){var i=0,o=0;a.forEach(function(t){t.type==="in"?i+=+t.amount:o+=+t.amount});return{i:i,o:o,n:i-o}}
+function byProj(p){return D.tx.filter(function(t){return t.proj===p}).sort(function(a,b){return b.date<a.date?-1:b.date>a.date?1:0})}
+function row(t,showP){
+  var title=t.who||t.desc||cn(t),sub=[];
+  if(t.type==="in")sub.push("دفعة عميل");else sub.push(cn(t));
+  if(t.who&&t.desc)sub.push(t.desc);
+  if(showP)sub.push(t.proj);sub.push(t.date);
+  return '<div class="row"><input type="checkbox" aria-label="تحديد" '+(S.has(t.id)?"checked":"")+' onchange="tg(\''+t.id+'\')"><div class="m"><b>'+esc(title)+'</b><small>'+esc(sub.join(" • "))+'</small></div><span class="a '+t.type+'">'+(t.type==="in"?"+":"−")+f(t.amount)+'</span><button class="ic" aria-label="تعديل" onclick="openSheet(\''+t.id+'\')">✎</button><button class="ic" aria-label="حذف" onclick="del(\''+t.id+'\')">✕</button></div>'}
+function sumBox(a){var s=tot(a);return '<div class="sum"><div><small>الوارد</small><b class="in">'+f(s.i)+'</b></div><div><small>المصروف</small><b class="out">'+f(s.o)+'</b></div><div><small>الصافي</small><b class="'+(s.n<0?"out":"in")+'">'+f(s.n)+'</b></div></div>'}
+
+/* ---------- views ---------- */
+function vP(){
+  var h='<div class="top"><button class="btn g" style="flex:1" onclick="addProj()">+ مشروع جديد</button><button class="btn g" style="flex:1" onclick="exAll()">Excel شامل</button></div>';
+  if(!D.projs.length)return h+'<div class="empty">لا توجد مشاريع بعد. اضغط + لتسجيل أول حركة بالكتابة أو الصوت.</div>';
+  D.projs.forEach(function(p,i){
+    var a=byProj(p);
+    h+='<section class="card"><div class="ph"><h2>'+esc(p)+'</h2>'+sumBox(a)+'</div><div class="acts"><button class="btn" onclick="openSheet(null,'+i+')">+ بند</button><label class="btn g">📷 فاتورة<input type="file" accept="image/*" multiple hidden onchange="addImg('+i+',this)"></label><button class="btn g" onclick="exProj('+i+')">Excel</button><button class="btn g" onclick="renProj('+i+')">اسم</button></div>'+gal(p)+(a.length?a.map(function(t){return row(t)}).join(""):'<div class="empty">لا توجد بنود</div>')+'</section>'});
+  return h}
+function vW(){
+  var g={};D.tx.forEach(function(t){if(t.type==="out"&&t.who){var k=norm(t.who);(g[k]=g[k]||{n:t.who,a:[]}).a.push(t)}});
+  var ks=Object.keys(g);if(!ks.length)return '<div class="empty">لا توجد مصروفات مسجلة باسم صنايعية.</div>';
+  return ks.map(function(k){
+    var w=g[k],pp={};w.a.forEach(function(t){pp[t.proj]=(pp[t.proj]||0)+ +t.amount});
+    var T=w.a.reduce(function(s,t){return s+ +t.amount},0);
+    return '<section class="card"><div class="ph"><h2>'+esc(w.n)+'</h2><div class="sum" style="grid-template-columns:1fr"><div><small>إجمالي ما أخذه</small><b class="out">'+f(T)+'</b></div></div></div><div class="wk">'+Object.keys(pp).map(function(p){return '<div><span>'+esc(p)+'</span><b dir="ltr">'+f(pp[p])+'</b></div>'}).join("")+'</div><div class="acts"><button class="btn g" onclick="exWk(\''+esc(k)+'\')">Excel</button></div>'+w.a.map(function(t){return row(t,true)}).join("")+'</section>'}).join("")}
+function vL(){
+  var a=D.tx.slice().sort(function(a,b){return b.date<a.date?-1:b.date>a.date?1:0}),n=norm(q);
+  if(n)a=a.filter(function(t){return norm([t.proj,t.who,t.desc,cn(t),t.amount,t.date].join(" ")).indexOf(n)>-1});
+  return '<input id="q" placeholder="بحث سريع: اسم، مشروع، مبلغ…" value="'+esc(q)+'" oninput="q=this.value;R(1)" style="margin-bottom:12px"><div class="card">'+(a.length?a.map(function(t){return row(t,true)}).join(""):'<div class="empty">لا توجد نتائج</div>')+'</div>'}
+function R(keep){
+  $("#main").innerHTML=view==="p"?vP():view==="w"?vW():vL();
+  if(keep){var e=$("#q");if(e){e.focus();e.setSelectionRange(q.length,q.length)}}
+  var a=D.tx.filter(function(t){return S.has(t.id)}),b=$("#bar");
+  if(a.length){var s=tot(a);b.classList.add("on");$("#bt").innerHTML=a.length+' بند — الإجمالي: <b>'+f(s.i+s.o)+'</b><br><span class="in">وارد '+f(s.i)+'</span> • <span class="out">مصروف '+f(s.o)+'</span>'}else b.classList.remove("on")}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){view=b.dataset.v;document.querySelectorAll("nav button").forEach(function(x){x.classList.toggle("on",x===b)});R()}});
+function tg(id){S.has(id)?S.delete(id):S.add(id);R()}
+function del(id){if(confirm("حذف هذا البند؟")){D.tx=D.tx.filter(function(t){return t.id!==id});S.delete(id);save();R()}}
+function addProj(){var n=prompt("اسم المشروع (مثال: فيلا الشيخ زايد)");if(n&&n.trim()){var e=findProj(n);if(e){alert("موجود بالفعل: "+e);return}D.projs.push(n.trim());save();R()}}
+function renProj(i){var o=D.projs[i],n=prompt("الاسم الجديد",o);if(n&&n.trim()&&n!==o){D.tx.forEach(function(t){if(t.proj===o)t.proj=n.trim()});IM.forEach(function(m){if(m.proj===o){m.proj=n.trim();os("readwrite").put(m)}});D.projs[i]=n.trim();save();R()}}
+
+/* ---------- add / edit sheet ---------- */
+var rec=null;
+function openSheet(id,pi){
+  edit=id?D.tx.filter(function(t){return t.id===id})[0]:null;
+  preProj=pi!=null?D.projs[pi]:null;
+  var opts='<option value="">اختر المشروع</option>'+D.projs.map(function(p){return '<option>'+esc(p)+'</option>'}).join("")+'<option value="__new">+ شقة / مشروع جديد</option>';
+  $("#sh").innerHTML='<h3>'+(edit?"تعديل بند":"حركة جديدة")+'</h3>'+
+  (edit?"":'<div class="comp"><textarea id="r_txt" rows="1" oninput="autoG()" placeholder="اكتب أو اضغط المايك وقل الحركة…"></textarea><button class="rb mic" id="mic" aria-label="تسجيل صوتي" onclick="mic()">🎤</button><button class="rb go" aria-label="تحليل" onclick="doParse()">➤</button></div><div id="mst" class="mst"></div><div style="color:var(--mut);font-size:13px;margin-top:8px">راجع الحقول وعدّلها ثم احفظ</div>')+
+  '<div class="seg" style="margin-top:10px"><label><input type="radio" name="r_t" value="out" checked><span>مصروف</span></label><label><input type="radio" name="r_t" value="in"><span>دفعة عميل</span></label></div>'+
+  '<label>المشروع / الشقة</label><select id="r_p" onchange="pn()">'+opts+'</select><input id="r_pn" class="hid" placeholder="اسم الشقة الجديدة" style="margin-top:6px">'+
+  '<label>الصنايعي / التاجر / العميل</label><input id="r_w">'+
+  '<label>المبلغ (جنيه)</label><input id="r_a" inputmode="decimal">'+
+  '<div id="r_cw"><label>التصنيف</label><select id="r_c" onchange="pc()"><option>مصنعية</option><option>خامات</option><option>أخرى</option></select><input id="r_o" class="hid" placeholder="اسم البند المخصص" style="margin-top:6px"></div>'+
+  '<label>الوصف / التفاصيل</label><input id="r_d"><label>التاريخ</label><input id="r_dt" type="date">'+
+  '<div class="sm" style="margin-top:16px"><button class="btn" onclick="saveTx()">حفظ</button><button class="btn g" onclick="closeSheet()">إلغاء</button></div>';
+  document.querySelectorAll('[name=r_t]').forEach(function(r){r.onchange=tc});
+  var t=edit||{type:"out",proj:preProj||"",who:"",amount:"",cat:"مصنعية",other:"",desc:"",date:new Date().toISOString().slice(0,10)};
+  fill(t);$("#sheet").classList.add("on")}
+function closeSheet(){want=false;if(rec){try{rec.abort()}catch(e){}}$("#sheet").classList.remove("on")}
+function pn(){$("#r_pn").classList.toggle("hid",$("#r_p").value!=="__new")}
+function pc(){$("#r_o").classList.toggle("hid",$("#r_c").value!=="أخرى")}
+function tc(){$("#r_cw").classList.toggle("hid",document.querySelector("[name=r_t]:checked").value==="in")}
+function fill(t){
+  document.querySelector('[name=r_t][value='+t.type+']').checked=true;tc();
+  var p=findProj(t.proj)||(D.projs.indexOf(t.proj)>-1?t.proj:null);
+  if(p)$("#r_p").value=p;else if(t.proj){$("#r_p").value="__new";$("#r_pn").value=t.proj}
+  pn();$("#r_w").value=t.who||"";$("#r_a").value=t.amount||"";$("#r_c").value=t.cat||"مصنعية";$("#r_o").value=t.other||"";pc();$("#r_d").value=t.desc||"";if(t.date)$("#r_dt").value=t.date}
+function doParse(){var v=$("#r_txt").value.trim();if(!v)return;var o=parse(v);if(!o.proj&&preProj)o.proj=preProj;o.date=$("#r_dt").value;fill(o)}
+var want=false,base="";
+function mst(m){var e=$("#mst");if(e)e.textContent=m||""}
+function autoG(){var t=$("#r_txt");if(t){t.style.height="auto";t.style.height=Math.min(t.scrollHeight,120)+"px"}}
+function mic(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,b=$("#mic");
+  if(!SR){mst("التسجيل الصوتي غير مدعوم في هذا المتصفح. افتح الرابط في Chrome أو استخدم ميكروفون الكيبورد.");return}
+  if(want){want=false;try{rec.stop()}catch(e){}return}
+  want=true;base=$("#r_txt").value.trim();b.classList.add("rec");b.textContent="⏹";mst("بسمعك… اتكلم بالعامية، واضغط ⏹ لما تخلص");
+  start1(SR)}
+function start1(SR){
+  var fin="";rec=new SR();rec.lang="ar-EG";rec.interimResults=true;rec.continuous=false;
+  rec.onresult=function(e){var s="";for(var i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;fin=s;$("#r_txt").value=(base?base+" ":"")+s;autoG()};
+  rec.onerror=function(e){if(e.error=="no-speech"||e.error=="aborted")return;want=false;var m={"not-allowed":"المايك محظور. اسمح للمتصفح باستخدام الميكروفون من إعدادات الموقع، وافتح الرابط من المتصفح مباشرة وليس من ملف محمّل.","service-not-allowed":"المايك محظور. اسمح للمتصفح باستخدام الميكروفون من إعدادات الموقع.","network":"التعرف الصوتي يحتاج اتصال بالإنترنت."};mst(m[e.error]||("تعذر التسجيل: "+e.error))};
+  rec.onend=function(){if(fin)base=(base?base+" ":"")+fin;if(want&&$("#mic")){try{start1(SR)}catch(x){want=false;done()}}else done()};
+  rec.start()}
+function done(){var b=$("#mic");if(b){b.classList.remove("rec");b.textContent="🎤"}var t=$("#r_txt");if(t&&t.value.trim()&&$("#sheet").classList.contains("on")){mst("");doParse()}}
+function saveTx(){
+  var type=document.querySelector("[name=r_t]:checked").value,p=$("#r_p").value;
+  if(p==="__new"){var n=$("#r_pn").value.trim();if(!n)return alert("اكتب اسم الشقة");p=findProj(n)||n;if(D.projs.indexOf(p)<0)D.projs.push(p)}
+  if(!p)return alert("اختر المشروع");
+  var a=parseFloat(nd($("#r_a").value));if(!(a>0))return alert("أدخل مبلغاً صحيحاً");
+  var t={id:edit?edit.id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),type:type,proj:p,who:$("#r_w").value.trim(),amount:a,cat:type==="in"?"دفعة":$("#r_c").value,other:$("#r_o").value.trim(),desc:$("#r_d").value.trim(),date:$("#r_dt").value||new Date().toISOString().slice(0,10)};
+  if(t.cat==="أخرى"&&!t.other)return alert("اكتب اسم البند المخصص");
+  if(edit)D.tx[D.tx.indexOf(edit)]=t;else D.tx.push(t);
+  save();closeSheet();R()}
+
+/* ---------- invoice photos ---------- */
+var IM=[],DB=null;
+function idb(cb){try{var r=indexedDB.open("cv_img",1);r.onupgradeneeded=function(){r.result.createObjectStore("i",{keyPath:"id"})};r.onsuccess=function(){DB=r.result;cb&&cb()};r.onerror=function(){}}catch(e){}}
+function os(m){return DB.transaction("i",m).objectStore("i")}
+function loadIm(){var q=os("readonly").getAll();q.onsuccess=function(){IM=q.result;R()}}
+function gal(p){var a=IM.filter(function(m){return m.proj===p});if(!a.length)return "";return '<div class="gal">'+a.map(function(m){return '<img src="'+m.data+'" alt="فاتورة" onclick="viewIm(\''+m.id+'\')">'}).join("")+'</div>'}
+function addImg(i,inp){var p=D.projs[i];if(!DB){alert("تخزين الصور غير متاح في هذا المتصفح");return}Array.prototype.forEach.call(inp.files,function(file){shrink(file,function(d){var m={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),proj:p,data:d,note:"",date:new Date().toISOString().slice(0,10)};IM.push(m);os("readwrite").put(m);R()})});inp.value=""}
+function shrink(file,cb){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);cb(c.toDataURL("image/jpeg",.7))};im.onerror=function(){alert("تعذر قراءة الصورة")};im.src=u}
+function viewIm(id){var m=IM.filter(function(x){return x.id===id})[0];if(!m)return;var v=$("#viewer");v.innerHTML='<img src="'+m.data+'" alt="فاتورة"><div class="vb"><span>'+esc(m.proj)+' • '+m.date+(m.note?' • '+esc(m.note):'')+'</span><button class="btn g" onclick="noteIm(\''+id+'\')">ملاحظة</button><button class="btn g" onclick="delIm(\''+id+'\')">حذف</button><button class="btn" onclick="$(\'#viewer\').classList.remove(\'on\')">إغلاق</button></div>';v.classList.add("on")}
+function noteIm(id){var m=IM.filter(function(x){return x.id===id})[0],n=prompt("ملاحظة على الفاتورة (اسم التاجر / المبلغ)",m.note);if(n!=null){m.note=n;os("readwrite").put(m);viewIm(id)}}
+function delIm(id){if(confirm("حذف الصورة؟")){IM=IM.filter(function(x){return x.id!==id});os("readwrite").delete(id);$("#viewer").classList.remove("on");R()}}
+
+/* ---------- Excel ---------- */
+function rows(a){var r=a.map(function(t){return{"التاريخ":t.date,"المشروع":t.proj,"النوع":t.type==="in"?"وارد":"مصروف","الجهة":t.who,"التصنيف":t.type==="in"?"دفعة عميل":cn(t),"التفاصيل":t.desc,"المبلغ":+t.amount}}),s=tot(a);
+  r.push({},{"التفاصيل":"إجمالي الوارد","المبلغ":s.i},{"التفاصيل":"إجمالي المصروف","المبلغ":s.o},{"التفاصيل":"الصافي","المبلغ":s.n});return r}
+function sheet(wb,name,a){var ws=XLSX.utils.json_to_sheet(rows(a));ws["!cols"]=[{wch:12},{wch:24},{wch:10},{wch:18},{wch:14},{wch:26},{wch:12}];XLSX.utils.book_append_sheet(wb,ws,name.replace(/[\\\/\?\*\[\]:]/g," ").slice(0,31)||"Sheet")}
+function out(wb,name){if(!window.XLSX)return alert("مكتبة Excel لم تُحمّل، تأكد من الاتصال بالإنترنت");wb.Workbook={Views:[{RTL:true}]};XLSX.writeFile(wb,name+".xlsx")}
+function exProj(i){var wb=XLSX.utils.book_new();sheet(wb,D.projs[i],byProj(D.projs[i]));out(wb,"كشف حساب - "+D.projs[i])}
+function exWk(k){var a=D.tx.filter(function(t){return t.type==="out"&&norm(t.who)===k}),wb=XLSX.utils.book_new();sheet(wb,a[0].who,a);out(wb,"حساب - "+a[0].who)}
+function exSel(){var a=D.tx.filter(function(t){return S.has(t.id)}),wb=XLSX.utils.book_new();sheet(wb,"البنود المحددة",a);out(wb,"البنود المحددة")}
+function exAll(){var wb=XLSX.utils.book_new();sheet(wb,"السجل الكامل",D.tx);D.projs.forEach(function(p){sheet(wb,p,byProj(p))});out(wb,"Eng. Shady CasaVera")}
+
+/* ---------- PWA bits ---------- */
+try{
+  var c=document.createElement("canvas");c.width=c.height=180;var x=c.getContext("2d");x.fillStyle="#1f2428";x.fillRect(0,0,180,180);x.strokeStyle="#c2a15f";x.lineWidth=6;x.strokeRect(14,14,152,152);x.fillStyle="#c2a15f";x.font="bold 70px sans-serif";x.textAlign="center";x.fillText("CV",90,112);
+  var l=document.createElement("link");l.rel="apple-touch-icon";l.href=c.toDataURL("image/png");document.head.appendChild(l);
+  var mf={name:"Eng. Shady CasaVera",short_name:"CasaVera",display:"standalone",dir:"rtl",lang:"ar",background_color:"#1f2428",theme_color:"#1f2428",icons:[{src:c.toDataURL("image/png"),sizes:"180x180",type:"image/png"}]};
+  var m=document.createElement("link");m.rel="manifest";m.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:"application/manifest+json"}));document.head.appendChild(m)
+}catch(e){}
+R();idb(loadIm);
+</script>
+</body>
+</html>
